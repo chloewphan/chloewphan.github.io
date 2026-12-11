@@ -193,7 +193,7 @@ video{display:block}
 .case-title{width:100%;height:auto;margin-top:clamp(20px,6vw,90px)}
 .case .tag{display:table;margin:6px auto 0}
 .case-intro{font-weight:200;font-size:20px;max-width:707px;margin:22px auto 0;text-align:center;text-wrap:pretty}
-.case-hero{width:min(824px,100%);margin:40px auto 0}
+.case-hero{width:min(824px,100%);height:auto;margin:40px auto 0}
 .overview{max-width:935px;margin:80px auto 0;font-size:20px;font-weight:200}
 .overview h2{font-family:var(--f-script);font-weight:400;font-size:clamp(36px,4.4vw,45px);color:var(--ink);margin:0 0 18px;line-height:1.1}
 .overview h3{font-family:var(--f-script);font-weight:400;font-size:clamp(28px,3.4vw,34px);margin:34px 0 4px;line-height:1.15}
@@ -209,6 +209,8 @@ video{display:block}
 .gallery .mock>img{width:100%}
 .site-btn{display:flex;justify-content:center;align-items:center;max-width:460px;min-height:56px;margin:56px auto 0;background:var(--blush);border-radius:10px;text-decoration:none;font-size:15px}
 .site-btn:hover{background:var(--blush-deep)}
+.site-btns{display:flex;flex-direction:column;gap:16px;max-width:460px;margin:56px auto 0}
+.site-btns .site-btn{margin:0;padding:8px 16px;text-align:center}
 .case-nav{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:1000px;margin:90px auto 0;flex-wrap:wrap}
 .case-nav a{display:flex;align-items:center;gap:16px;text-decoration:none;font-size:clamp(20px,2.4vw,30px);font-weight:400;padding:8px 4px}
 .case-nav a:hover span{text-decoration:underline;text-underline-offset:5px}
@@ -391,6 +393,18 @@ video{display:block}
   var HOOKD_URL = "https://www.hookdmag.com/";
 
   var PROJECTS = [
+    {id:"scrubby", name:"Scrubby", tag:"Product Design", card:"card-scrubby",
+     blurb:"Computer-vision sink buddy and parent app that teaches kids to scrub every spot",
+     intro:"Kids get told to wash their hands, but nobody shows them where to scrub. Scrubby is a sink buddy that uses computer vision to spot the areas kids miss and turns handwashing into a game. I designed the parent app that tracks the habit and coaches kids over time.",
+     meta:[["Team","Cross-functional (product, tech, design)"],["Industry","Informatics, Health Tech"],["Timeline","1 semester (Fall 2026)"],["My Role","Product Designer, parent app"]],
+     sections:[["The Challenge","Young kids rush or skip handwashing, and no one shows them which spots they miss. Our research found that 95% of kindergarteners wash their hands incorrectly, and 42% of parents with kids under 5 miss work when their child gets sick."],
+               ["Research","We surveyed 32 parents and daycare and school staff. 12 of 19 parents said their child has at least one handwashing problem, most often forgetting without a reminder or rushing through it. 8 of 13 staff were comfortable with a camera that only sees the sink and records nothing. That finding shaped our privacy approach: video is processed on the device and never uploaded."],
+               ["What I Designed","The Scrubby parent app. The sink station recognizes which of the 7 handwashing phases a child completed, and the app turns every wash into a score, trends over time, and simple coaching on the spots they keep missing."],
+               ["Key Features",["Home dashboard with today's score, streak, and most-missed spot","Wash detail showing which hand areas the camera recognized","Interactive “Learn to scrub” hand map with tips for each spot","Calendar plus day, week, and month progress views","Dress-up rewards for the Scrubby buddy, earned by washing","Play limit and wash-only mode so the projector stays a handwashing tool, not a toy"]],
+               ["My Process","I started with grayscale lo-fi wireframes covering the full flow: onboarding, eight parent screens, and the sink station display. In mid-fi I added the Scrubby character, the germ cast, and color, and tested how each wash should read at a glance. For hi-fi I simplified navigation to Home, Calendar, Progress, and Limit, turned missed-spot data into coaching tips, and added rewards and play limits. Finally, I designed the demo-day flow to run alongside the tech team's working prototype."],
+               ["Outcome","We pitched Scrubby at Demo Day with a working hardware prototype, a live computer-vision demo, and the hi-fi parent app. Next steps include bringing it to daycares and preschools and adding voice coaching at the sink."]],
+     gallery:[["sc-g1","Scrubby onboarding: splash, intro screens, parent account, and first quest"],["sc-g2","Parent app home, Learn to scrub, wash detail, calendar, and progress screens"],["sc-g3","Dress-up rewards, play limit, and the sink station display"],["sc-g4","Home dashboard evolving from lo-fi to mid-fi to hi-fi"],["sc-g5","Lo-fi wireframes of the parent app's main features",true],["sc-g6","Hardware prototype next to the final Scrubby character case"]],
+     links:[["View the Figma file","https://www.figma.com/design/bBr5DdMsabMh2HA9l0I4PM/Germ-Busters-%E2%80%93-Handwashing-App-Lofis?t=dgfrE9wO3E7XADpB-0"],["Watch the Demo Day pitch and demo video","https://canva.link/1g0eaei2ofsqyt7"]]},
     {id:"medtrack", name:"MedTrack", tag:"Product Design", card:"card-medtrack",
      blurb:"Pre-med app designed for students struggling with guidance during undergrad",
      intro:"Pre-med students lacked a centralized tool to navigate their path to med school, so I designed MedTrack: a platform featuring an AI chat advisor, admissions chance calculator, application organizer, and timeline tracker to guide students through every step.",
@@ -545,8 +559,9 @@ video{display:block}
       return '<h3>'+esc(s[0])+'</h3>'+body;
     }).join("");
     var site = (p.site && HOOKD_URL) ? '<a class="site-btn" href="'+esc(HOOKD_URL)+'" target="_blank" rel="noopener">See website here!</a>' : '';
-    var titleKey = {medtrack:"title-medtrack",verra:"title-verra",matcha:"title-matcha",hookd:"title-hookd"}[p.id];
-    var heroKey = {medtrack:"ms-hero",verra:"vr-hero",matcha:"sm-hero",hookd:"hk-hero"}[p.id];
+    if (p.links) site += '<div class="site-btns">'+p.links.map(function(l){return '<a class="site-btn" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>'}).join("")+'</div>';
+    var titleKey = {scrubby:"title-scrubby",medtrack:"title-medtrack",verra:"title-verra",matcha:"title-matcha",hookd:"title-hookd"}[p.id];
+    var heroKey = {scrubby:"sc-hero",medtrack:"ms-hero",verra:"vr-hero",matcha:"sm-hero",hookd:"hk-hero"}[p.id];
     $("#case").innerHTML =
       '<h1 class="sr">'+esc(p.name)+'</h1>'+
       '<img class="case-title" src="img/'+titleKey+'.webp" width="1200" height="180" alt="'+esc(p.name)+'">'+
@@ -601,7 +616,7 @@ video{display:block}
   show(location.hash,false);
 
   // Warm every image so switching pages never waits on a download
-  var warm = ["ms-hero","vr-hero","sm-hero","hk-hero","title-medtrack","title-verra","title-matcha","title-hookd"];
+  var warm = ["sc-hero","ms-hero","vr-hero","sm-hero","hk-hero","title-scrubby","title-medtrack","title-verra","title-matcha","title-hookd"];
   PROJECTS.forEach(function(p){p.gallery.forEach(function(g){warm.push(g[0])})});
   function preload(){ warm.forEach(function(k){var im=new Image(); im.decoding="async"; im.src="img/"+k+".webp"; if(im.decode) im.decode().catch(function(){});}); }
   if (document.readyState==="complete") preload(); else window.addEventListener("load",preload);
