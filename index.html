@@ -207,6 +207,7 @@ video{display:block}
 .gallery img.wide{width:min(1089px,100%)}
 .gallery .mock{width:min(1089px,100%)}
 .gallery .mock>img{width:100%}
+.gallery video.demo{width:min(1089px,100%);height:auto;aspect-ratio:16/9;border-radius:24px;background:#1f3b5c}
 .site-btn{display:flex;justify-content:center;align-items:center;max-width:460px;min-height:56px;margin:56px auto 0;background:var(--blush);border-radius:10px;text-decoration:none;font-size:15px}
 .site-btn:hover{background:var(--blush-deep)}
 .site-btns{display:flex;flex-direction:column;gap:16px;max-width:460px;margin:56px auto 0}
@@ -403,8 +404,8 @@ video{display:block}
                ["Key Features",["Home dashboard with today's score, streak, and most-missed spot","Wash detail showing which hand areas the camera recognized","Interactive “Learn to scrub” hand map with tips for each spot","Calendar plus day, week, and month progress views","Dress-up rewards for the Scrubby buddy, earned by washing","Play limit and wash-only mode so the projector stays a handwashing tool, not a toy"]],
                ["My Process","I started with grayscale lo-fi wireframes covering the full flow: onboarding, eight parent screens, and the sink station display. In mid-fi I added the Scrubby character, the germ cast, and color, and tested how each wash should read at a glance. For hi-fi I simplified navigation to Home, Calendar, Progress, and Limit, turned missed-spot data into coaching tips, and added rewards and play limits. Finally, I designed the demo-day flow to run alongside the tech team's working prototype."],
                ["Outcome","We pitched Scrubby at Demo Day with a working hardware prototype, a live computer-vision demo, and the hi-fi parent app. Next steps include bringing it to daycares and preschools and adding voice coaching at the sink."]],
-     gallery:[["sc-g1","Scrubby onboarding: splash, intro screens, parent account, and first quest"],["sc-g2","Parent app home, Learn to scrub, wash detail, calendar, and progress screens"],["sc-g3","Dress-up rewards, play limit, and the sink station display"],["sc-g4","Home dashboard evolving from lo-fi to mid-fi to hi-fi"],["sc-g5","Lo-fi wireframes of the parent app's main features",true],["sc-g6","Hardware prototype next to the final Scrubby character case"]],
-     links:[["View the Figma file","https://www.figma.com/design/bBr5DdMsabMh2HA9l0I4PM/Germ-Busters-%E2%80%93-Handwashing-App-Lofis?t=dgfrE9wO3E7XADpB-0"],["Watch the Demo Day pitch and demo video","https://canva.link/1g0eaei2ofsqyt7"]]},
+     gallery:[{video:"scrubby",poster:"sc-demo-poster",alt:"Scrubby demo: the sink station tracking a live wash, then the parent app"},["sc-g1","Scrubby onboarding: splash, intro screens, parent account, and first quest"],["sc-g2","Parent app home, Learn to scrub, wash detail, calendar, and progress screens"],["sc-g3","Dress-up rewards, play limit, and the sink station display"],["sc-g4","Home dashboard evolving from lo-fi to mid-fi to hi-fi"],["sc-g5","Lo-fi wireframes of the parent app's main features",true],["sc-g6","Hardware prototype next to the final Scrubby character case"]],
+     links:[["View the Figma file","https://www.figma.com/design/bBr5DdMsabMh2HA9l0I4PM/Germ-Busters-%E2%80%93-Handwashing-App-Lofis?t=dgfrE9wO3E7XADpB-0"],["See the Demo Day pitch deck","https://canva.link/1g0eaei2ofsqyt7"]]},
     {id:"medtrack", name:"MedTrack", tag:"Product Design", card:"card-medtrack",
      blurb:"Pre-med app designed for students struggling with guidance during undergrad",
      intro:"Pre-med students lacked a centralized tool to navigate their path to med school, so I designed MedTrack: a platform featuring an AI chat advisor, admissions chance calculator, application organizer, and timeline tracker to guide students through every step.",
@@ -569,7 +570,7 @@ video{display:block}
       '<p class="case-intro">'+esc(p.intro)+'</p>'+
       '<img class="case-hero" src="img/'+heroKey+'.webp" width="824" height="558" alt="'+esc(p.name)+' mockup">'+
       '<div class="overview"><h2>Project Overview</h2><dl class="meta">'+p.meta.map(function(m){return '<dt>'+esc(m[0])+':</dt><dd>'+esc(m[1])+'</dd>'}).join("")+'</dl>'+secs+'</div>'+
-      '<div class="gallery">'+p.gallery.map(function(g){var img='<img'+(g[2]?' class="wide"':'')+' src="img/'+g[0]+'.webp" alt="'+esc(g[1])+'">'; return g[3] ? mock(img, g[3]) : img}).join("")+'</div>'+
+      '<div class="gallery">'+p.gallery.map(function(g){if (g.video) return '<video class="demo" src="vid/'+g.video+'.mp4" poster="img/'+g.poster+'.webp" autoplay muted loop playsinline controls preload="metadata" aria-label="'+esc(g.alt)+'"></video>'; var img='<img'+(g[2]?' class="wide"':'')+' src="img/'+g[0]+'.webp" alt="'+esc(g[1])+'">'; return g[3] ? mock(img, g[3]) : img}).join("")+'</div>'+
       site+
       '<nav class="case-nav" aria-label="Project navigation"><a href="#works" data-go="works"><span class="ar" aria-hidden="true">&larr;</span><span>Back to all works</span></a><a href="#'+next.id+'" data-go="'+next.id+'"><span>'+esc(next.name)+'</span><span class="ar" aria-hidden="true">&rarr;</span></a></nav>';
   }
@@ -617,7 +618,7 @@ video{display:block}
 
   // Warm every image so switching pages never waits on a download
   var warm = ["sc-hero","ms-hero","vr-hero","sm-hero","hk-hero","title-scrubby","title-medtrack","title-verra","title-matcha","title-hookd"];
-  PROJECTS.forEach(function(p){p.gallery.forEach(function(g){warm.push(g[0])})});
+  PROJECTS.forEach(function(p){p.gallery.forEach(function(g){if (!g.video) warm.push(g[0])})});
   function preload(){ warm.forEach(function(k){var im=new Image(); im.decoding="async"; im.src="img/"+k+".webp"; if(im.decode) im.decode().catch(function(){});}); }
   if (document.readyState==="complete") preload(); else window.addEventListener("load",preload);
 })();
