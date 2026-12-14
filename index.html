@@ -58,8 +58,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top nav{max-width:var(--stage);margin:0 auto;height:76px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-items:center;gap:clamp(12px,4vw,48px)}
 .top a{text-decoration:none}
 .nav-link{font-weight:200;font-size:20px;letter-spacing:.01em;padding:6px 2px;border-bottom:1.5px solid transparent}
-.nav-link:first-child{justify-self:end}
-.nav-link:last-child{justify-self:start}
+/* equal-width slots; Works starts as far from the left as Playground ends from the right, so the whole row is centered */
+.top nav{grid-template-columns:minmax(0,1fr) 6.5em auto 6.5em minmax(0,1fr);column-gap:0}
+.nav-link:first-child{grid-column:2;justify-self:start}
+.logo{grid-column:3;margin-inline:clamp(10px,4vw,48px)}
+.nav-link:last-child{grid-column:4;justify-self:end}
 .top nav>*{text-align:center}
 .nav-link:hover,.nav-link[aria-current="page"]{border-bottom-color:var(--cocoa)}
 .logo{font-family:var(--f-display);font-weight:700;font-size:23px;color:var(--cocoa);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
@@ -162,6 +165,7 @@ video{display:block}
 .works-sub{margin-top:-60px}
 .works-cards .inner{padding-block:40px 60px}
 .works-cards .cards{margin-top:0}
+.works-cards>.art{height:100%;object-fit:fill} /* stretch the pink fade to the full card list so it meets the Connect art below */
 
 /* Playground */
 .pg-sub{margin-top:-80px;position:relative}
@@ -224,7 +228,7 @@ video{display:block}
   .photo{width:200px}
 }
 @media (max-width:760px){
-  .top nav{height:60px;gap:12px}
+  .top nav{height:60px;grid-template-columns:minmax(0,1fr) 5.6em auto 5.6em minmax(0,1fr)}
   .nav-link{font-size:16px}
   .logo{font-size:18px}
   .see-more{margin-top:-30px;font-size:17px}
@@ -244,6 +248,12 @@ video{display:block}
 @media (max-width:420px){
   .logo{font-size:16px;letter-spacing:.04em}
   .nav-link{font-size:15px}
+  .top nav{grid-template-columns:minmax(0,1fr) min(6.2em,calc(50% - 64px)) auto min(6.2em,calc(50% - 64px)) minmax(0,1fr)}
+  .logo{margin-inline:6px}
+}
+@media (max-width:350px){
+  .logo{font-size:15px;letter-spacing:.02em}
+  .top nav{grid-template-columns:minmax(0,1fr) calc(50% - 58px) auto calc(50% - 58px) minmax(0,1fr)}
 }
 </style>
 </head>
